@@ -134,16 +134,43 @@ const H = {
   }
 };
 
-export async function onRequest({ request, env, params }) {
+
+export async function onRequest({ request, env, params, next }) {
+  const u = new URL(request.url);
+  const path = [].concat(params.path || []).join('/');
+
+  // Отдаём главную страницу и статические файлы Cloudflare Pages
+  if (
+    request.method === 'GET' &&
+    (!path || path.includes('.'))
+  ) {
+    return next();
+  }
+
   const db = env.DB;
-  if (!db) return J({ error: 'База не подключена: добавь D1 binding с именем DB' }, 500);
-  const u = new URL(request.url), path = [].concat(params.path || []).join('/');
+  if (!db) {
+    return J({ error: 'База не подключена: добавь D1 binding с именем DB' }, 500);
+  }
+
   const h = H[request.method + ' ' + path];
   if (!h) return J({ error: 'Не найдено' }, 404);
+
   let body = {};
-  if (request.method === 'POST') { try { body = await request.json(); } catch { } }
+  if (request.method === 'POST') {
+    try {
+      body = await request.json();
+    } catch {}
+  }
+
   const me = await who(request, db);
-  if (!me && !PUBLIC.has(path)) return J({ error: 'Сначала войди в аккаунт' }, 401);
-  try { return await h({ db, body, me, u, req: request }); }
-  catch (e) { return J({ error: 'Ошибка сервера' }, 500); }
+  if (!me && !PUBLIC.has(path)) {
+    return J({ error: 'Сначала войди в аккаунт' }, 401);
+  }
+
+  try {
+    return await h({ db, body, me, u, req: request });
+  } catch (e) {
+    return J({ error: 'Ошибка сервера' }, 500);
+  }
 }
+
