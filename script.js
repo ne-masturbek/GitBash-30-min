@@ -87,7 +87,7 @@ D.forEach((z, k) => {
     a.append(h, p);
     if (e) { const w = $('div', 'ex'); w.append($('div', 'lbl', 'Пример'), $('pre', '', e), $('p', 'note', x)); a.append(w); }
     const th = $('div', 'teach'); th.append($('b', '', 'Как объяснить учителю:'), document.createTextNode(t)); a.append(th);
-    a.dataset.s = (c + ' ' + m + ' ' + s + ' ' + d).toLowerCase();
+    a.dataset.s = (c + ' ' + m + ' ' + s + ' ' + d + ' ' + t + ' ' + (e || '')).toLowerCase();
     sec.append(a);
   });
   main.append(sec);
@@ -101,11 +101,32 @@ btn.onclick = () => {
   btn.textContent = on ? 'Ладно, я умный. Верни' : 'Для тупых';
 };
 
-// Поиск
-document.getElementById('q').oninput = ev => {
-  const v = ev.target.value.trim().toLowerCase();
-  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', !!v && !c.dataset.s.includes(v)));
-};
+// Поиск: прячет карточки, пустые разделы и чипы; пустая строка возвращает всё
+const qi = document.getElementById('q'), none = document.getElementById('none');
+function filt(v) {
+  v = v.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('main section').forEach((sec, k) => {
+    let n = 0;
+    sec.querySelectorAll('.card').forEach(c => { const ok = !v || c.dataset.s.includes(v); c.classList.toggle('hide', !ok); if (ok) n++; });
+    sec.classList.toggle('hide', !n); nav.children[k].classList.toggle('hide', !n); if (n) any = true;
+  });
+  none.hidden = any;
+}
+// Капс запрещён: заглавные буквы заменяются на Я Ч М О Е Б А Н Н О Е по кругу
+const CAPS = ['Я', 'Ч', 'М', 'О', 'Е', 'Б', 'А', 'Н', 'Н', 'О', 'Е']; let ci = 0, prev = '';
+qi.addEventListener('input', () => {
+  let v = qi.value;
+  const m = Math.min(prev.length, v.length); let p = 0, e = 0;
+  while (p < m && prev[p] === v[p]) p++;
+  while (e < m - p && prev[prev.length - 1 - e] === v[v.length - 1 - e]) e++;
+  const ins = v.slice(p, v.length - e);
+  const fix = [...ins].map(ch => ch !== ch.toLowerCase() && ch === ch.toUpperCase() ? CAPS[ci++ % CAPS.length] : ch).join('');
+  if (fix !== ins) {
+    v = v.slice(0, p) + fix + v.slice(v.length - e); qi.value = v; qi.setSelectionRange(p + fix.length, p + fix.length);
+    qi.classList.remove('caps'); void qi.offsetWidth; qi.classList.add('caps');
+  }
+  prev = v; filt(v);
+});
 
 // Скрыть / показать шапку
 const hd = document.querySelector('header');
