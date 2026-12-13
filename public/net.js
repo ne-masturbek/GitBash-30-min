@@ -3,7 +3,7 @@
 const { el, open, close, fx } = GQ;
 const api = async (p, b) => {
   let r;
-  try { r = await fetch('/api/' + p, b === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); }
+  try { r = await fetch('/' + p, b === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); }
   catch { throw Object.assign(new Error('Нет связи с сервером'), { status: 0 }); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.error || 'Сервер не отвечает (бэкенд не подключён?)'), { status: r.status });
