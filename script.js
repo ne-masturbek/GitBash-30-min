@@ -106,3 +106,13 @@ document.getElementById('q').oninput = ev => {
   const v = ev.target.value.trim().toLowerCase();
   document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', !!v && !c.dataset.s.includes(v)));
 };
+
+// Скрыть / показать шапку
+const hd = document.querySelector('header');
+document.getElementById('hide').onclick = () => hd.classList.add('off');
+document.getElementById('show').onclick = () => hd.classList.remove('off');
+
+// Колесо мыши листает категории вбок
+nav.addEventListener('wheel', ev => {
+  if (nav.scrollWidth > nav.clientWidth && Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) { ev.preventDefault(); nav.scrollLeft += ev.deltaY; }
+}, { passive: false });
