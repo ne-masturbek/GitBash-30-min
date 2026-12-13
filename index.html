@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git без паники: вики для тех, кто боится терминала</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bar"><i></i></div>
+
+<header class="hero">
+  <p class="kicker">Вики для студентов</p>
+  <h1>Git без паники</h1>
+  <p class="lead">Git Bash, Git и GitHub за 30 минут. Идём от «что это вообще» до «я сам решил конфликт». Чем ниже скроллишь, тем жарче становится. Меню слева подскажет, где ты.</p>
+  <nav id="nav">
+    <a href="#z0" style="--c:#2fa66a">Начало</a>
+    <a href="#z1" style="--c:#7bb82f">Начала начала</a>
+    <a href="#z2" style="--c:#d99a00">Середина</a>
+    <a href="#z3" style="--c:#ec7a1c">Тут тяжко</a>
+    <a href="#z4" style="--c:#d6322f">Тут пиздец</a>
+    <a href="#z5" style="--c:#6a40c9">Конец</a>
+  </nav>
+  <p class="hint">Под каждым кодом есть кнопка «Пояснение»: нажми, и разберём каждое слово.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section class="zone" id="z0" style="--c:#2fa66a">
+  <h2>Начало</h2>
+  <p class="tag">Тут тепло и безопасно. Просто знакомимся с терминами.</p>
+
+  <article>
+    <h3>Чем Git отличается от Git Bash и от GitHub?</h3>
+    <p><b>Git</b> — программа, которая запоминает все версии твоих файлов. Как «История изменений» в Word, только для всей папки и намного мощнее.</p>
+    <p><b>Терминал</b> — окно, куда ты печатаешь команды вместо кликов мышкой. Как чат с компьютером: ты пишешь приказ, он отвечает.</p>
+    <p><b>Git Bash</b> — готовый терминал для Windows, в комплекте с Git. Это не отдельная система контроля версий, это просто «окно для команд». Git работает внутри него.</p>
+    <p><b>GitHub</b> — сайт в интернете, где хранятся копии репозиториев. Как Google Диск, но для кода и с командной работой.</p>
+    <div class="box">Жизненная аналогия: Git — это камера, Git Bash — твой пульт от камеры, GitHub — облако, куда выгружаются фотографии.</div>
+  </article>
+
+  <article>
+    <h3>Установка Git Bash</h3>
+    <p><b>Windows:</b> скачай установщик с официального сайта git-scm.com, жми «Next» почти везде, потом найди в меню «Пуск» программу Git Bash.</p>
+    <p><b>macOS:</b> открой программу «Терминал» и проверь, есть ли Git. Если нет, система сама предложит поставить.</p>
+    <pre><code>git --version</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>git</dt><dd>вызываем программу Git.</dd>
+      <dt>--version</dt><dd>«ключ» (флаг): просим показать версию. Два дефиса означают длинное имя ключа.</dd></dl>
+      <p>Если видишь что-то вроде <code>git version 2.4x.x</code>, всё работает. Если «command not found», Git не установлен.</p>
+    </details>
+    <p><b>Linux (Ubuntu/Debian):</b> отдельный Git Bash не нужен, у тебя уже есть терминал.</p>
+    <pre><code>sudo apt update
+sudo apt install git</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>sudo</dt><dd>«выполни от имени администратора». Попросит пароль, при вводе он не виден — это нормально.</dd>
+      <dt>apt</dt><dd>менеджер программ в Ubuntu/Debian.</dd>
+      <dt>update</dt><dd>обновить список доступных программ.</dd>
+      <dt>install git</dt><dd>установить пакет с именем git.</dd></dl>
+    </details>
+  </article>
+<article><h3>Терминал, оболочка, Bash: кто есть кто</h3><p><b>Терминал</b> — окно, куда ты печатаешь. <b>Оболочка (shell)</b> — программа внутри окна, которая понимает команды и запускает их. <b>Bash</b> — самая популярная оболочка. <b>Git Bash</b> — окно с Bash для Windows, которое ставится вместе с Git. <b>Командная строка</b> — общее название способа управлять компьютером текстом.</p><p>Аналогия: терминал — окошко кассы, Bash — кассир, который понимает язык команд, Git — склад, которым кассир управляет по твоей просьбе.</p><div class="box">Cmd и PowerShell в Windows — другие оболочки, команды у них другие. В основном курсе везде Git Bash. Отличия разобраны в разделе про PowerShell.</div></article>
+<article><h3>Анатомия команды</h3><p>Текст перед курсором — <b>приглашение</b>. Например <code>ivan@PC MINGW64 ~/project (main)</code>: кто ты, на каком компьютере, где стоишь и на какой ветке Git.</p><pre><code>ls -la ~/Documents</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>ls</dt><dd>команда: что делать.</dd><dt>-la</dt><dd>ключи (флаги): <code>-l</code> подробный список, <code>-a</code> показать скрытые. Короткие ключи с одним дефисом можно склеивать.</dd><dt>~/Documents</dt><dd>аргумент: с чем работать.</dd></dl></details><p>Enter запускает команду, стрелка вверх возвращает прошлую, Tab дописывает имя файла, Ctrl+C останавливает зависшую команду.</p></article>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="zone" id="z1" style="--c:#7bb82f">
+  <h2>Начала начала</h2>
+  <p class="tag">Учимся ходить по папкам. Пока без Git, зато без него дальше никуда.</p>
+
+  <article>
+    <h3>Где я? Как создать папку?</h3>
+    <p>Терминал всегда «стоит» в какой-то папке. Сначала узнай где, потом создай свою.</p>
+    <pre><code>pwd
+ls
+mkdir my-project
+cd my-project
+pwd</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>pwd</dt><dd>print working directory — «покажи, где я стою».</dd>
+      <dt>ls</dt><dd>list — «покажи, что лежит в этой папке».</dd>
+      <dt>mkdir my-project</dt><dd>make directory — создать папку <code>my-project</code>. Без пробелов в имени, иначе терминал решит, что это два слова.</dd>
+      <dt>cd my-project</dt><dd>change directory — зайти внутрь папки.</dd></dl>
+      <p>Вложенные папки за раз: <code>mkdir -p school/lessons/git</code>. Ключ <code>-p</code> создаёт всю цепочку.</p>
+    </details>
+  </article>
+
+  <article>
+    <h3>Файлы: создать, посмотреть, удалить</h3>
+    <pre><code>touch notes.txt
+echo "Привет, Git" &gt; notes.txt
+cat notes.txt
+ls -la
+rm notes.txt</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>touch notes.txt</dt><dd>создаёт пустой файл.</dd>
+      <dt>echo "..."</dt><dd>выводит текст на экран.</dd>
+      <dt>&gt; notes.txt</dt><dd>«не на экран, а в файл». Один <code>&gt;</code> перезаписывает, два <code>&gt;&gt;</code> дописывают в конец.</dd>
+      <dt>cat</dt><dd>показать содержимое файла.</dd>
+      <dt>ls -la</dt><dd><code>-l</code> подробный список, <code>-a</code> показывает скрытые файлы (начинаются с точки).</dd>
+      <dt>rm</dt><dd>remove — удалить.</dd></dl>
+    </details>
+    <div class="box warn">Внимание: <code>rm</code> удаляет насовсем. Корзины нет. Перед удалением дважды посмотри, где ты стоишь (<code>pwd</code>).</div>
+  </article>
+<article><h3>Пути: абсолютный и относительный</h3><p><b>Абсолютный путь</b> — полный адрес от корня, как «Казахстан, Алматы, ул. Абая, 1». <b>Относительный</b> — адрес от того места, где ты стоишь: «два дома налево».</p><pre><code>cd /c/Users/ivan/Documents
+cd ..
+cd ~
+cd -
+cd "Моя папка"</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>/c/Users/...</dt><dd>абсолютный путь, начинается с <code>/</code>. В Git Bash диск C: пишется как <code>/c/</code>.</dd><dt>..</dt><dd>папка уровнем выше. Одна точка <code>.</code> — текущая папка.</dd><dt>~</dt><dd>твоя домашняя папка.</dd><dt>cd -</dt><dd>вернуться в папку, где был до этого.</dd><dt>"Моя папка"</dt><dd>если в имени есть пробел, бери в кавычки (или пиши <code>Моя\ папка</code>), иначе терминал решит, что это два аргумента.</dd></dl></details></article>
+<article><h3>Копировать и переносить</h3><pre><code>cp a.txt b.txt
+cp -r docs docs-backup
+mv b.txt docs/
+mv old.txt new.txt</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>cp</dt><dd>copy — копировать файл.</dd><dt>-r</dt><dd>recursive — вместе со всем содержимым папки. Для папок нужен всегда.</dd><dt>mv b.txt docs/</dt><dd>move — перенести файл в папку.</dd><dt>mv old.txt new.txt</dt><dd>если цель не папка, это переименование.</dd></dl></details></article>
+<article><h3>Читать файлы и редактор nano</h3><pre><code>cat notes.txt
+less big.txt
+head -n 5 big.txt
+tail -n 5 big.txt
+nano notes.txt</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>cat</dt><dd>вывести весь файл.</dd><dt>less</dt><dd>листать по страницам: пробел вперёд, <code>q</code> выход.</dd><dt>head / tail -n 5</dt><dd>первые / последние 5 строк.</dd><dt>nano</dt><dd>простой редактор. Сохранить: Ctrl+O, Enter. Выйти: Ctrl+X.</dd></dl></details><div class="box">Git иногда сам открывает Vim (например, при коммите без <code>-m</code>). Выйти без сохранения: Esc, затем <code>:q!</code> и Enter. Сохранить и выйти: Esc, затем <code>:wq</code> и Enter.</div></article>
+<article><h3>Справка, история и чтение ошибок</h3><pre><code>ls --help
+man ls
+history
+clear</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>--help</dt><dd>краткая справка почти у любой команды.</dd><dt>man</dt><dd>полное руководство. В Git Bash может отсутствовать, тогда используй <code>--help</code>.</dd><dt>history</dt><dd>список последних команд.</dd><dt>clear</dt><dd>очистить экран (можно Ctrl+L).</dd></dl></details><table><tr><th>Сообщение</th><th>Что значит</th></tr><tr><td>command not found</td><td>опечатка или программа не установлена</td></tr><tr><td>No such file or directory</td><td>нет такого файла: проверь <code>pwd</code> и имя</td></tr><tr><td>Permission denied</td><td>нет прав на файл или папку</td></tr></table><p>Главное правило: читай ошибку целиком, в ней обычно написана причина.</p></article>
+<article><h3>Права доступа</h3><pre><code>ls -l
+chmod +x run.sh
+chmod 644 notes.txt</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>-rwxr-xr--</dt><dd>первая буква — тип (<code>-</code> файл, <code>d</code> папка). Дальше три тройки: владелец, группа, остальные. <code>r</code> читать, <code>w</code> писать, <code>x</code> запускать.</dd><dt>chmod +x</dt><dd>разрешить запуск файла.</dd><dt>644</dt><dd>цифры: r=4, w=2, x=1. 6 = 4+2 (читать и писать), 4 = читать. Итог: владелец пишет, остальные читают.</dd></dl></details><div class="box warn">Не ставь <code>777</code> «на всякий случай»: это доступ для всех на всё. Дай только те права, которые нужны.</div></article>
+<article><h3>Потоки, пайпы, grep и find</h3><p>У каждой команды есть вход (<b>stdin</b>), нормальный вывод (<b>stdout</b>) и вывод ошибок (<b>stderr</b>). Их можно перенаправлять, а команды соединять конвейером.</p><pre><code>echo "TODO: поправить" &gt; a.txt
+ls nonexistent 2&gt; errors.txt
+cat a.txt | grep -in todo
+find . -name "*.txt"</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>&gt;</dt><dd>вывод в файл (с перезаписью). <code>&gt;&gt;</code> дописывает в конец.</dd><dt>2&gt;</dt><dd>направить только ошибки в файл. Цифра 2 — номер потока stderr.</dd><dt>|</dt><dd>пайп: вывод левой команды становится входом правой, как конвейер на фабрике.</dd><dt>grep -in</dt><dd>поиск строк: <code>-i</code> не учитывать регистр, <code>-n</code> показать номера строк.</dd><dt>find . -name "*.txt"</dt><dd>искать от текущей папки <code>.</code> файлы по имени.</dd></dl></details></article>
+<article><h3>Переменные и первый скрипт</h3><pre><code>echo $HOME
+export NAME="Ivan"
+echo "Привет, $NAME"
+echo 'echo "Привет из скрипта"' &gt; hello.sh
+chmod +x hello.sh
+./hello.sh</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>$HOME</dt><dd>переменная: имя, за которым спрятано значение. Знак <code>$</code> значит «подставь значение».</dd><dt>export</dt><dd>сделать переменную видимой для запускаемых программ. Живёт только в этом окне: закрыл терминал, пропала.</dd><dt>./hello.sh</dt><dd>запуск файла из текущей папки. Без <code>./</code> терминал будет искать программу в системных папках.</dd></dl></details></article>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="zone" id="z2" style="--c:#d99a00">
+  <h2>Середина</h2>
+  <p class="tag">Вот тут начинается настоящий Git. Дыши ровно.</p>
+
+  <article>
+    <h3>Первый репозиторий и первый коммит</h3>
+    <p><b>Репозиторий</b> — папка, за которой следит Git. <b>Коммит</b> — «сохранение» с подписью, как чекпоинт в игре. Сначала представься (один раз на компьютер):</p>
+    <pre><code>git config --global user.name "Иван Петров"
+git config --global user.email "ivan@example.com"</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>config</dt><dd>настройки Git.</dd>
+      <dt>--global</dt><dd>для всех проектов на этом компьютере. Без него настройка только для одного репозитория.</dd>
+      <dt>user.name / user.email</dt><dd>кто ты. Эти данные будут написаны в каждом твоём коммите.</dd></dl>
+    </details>
+    <pre><code>git init
+echo "Мой первый файл" &gt; hello.txt
+git status
+git add hello.txt
+git commit -m "Добавил hello.txt"
+git log --oneline</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>git init</dt><dd>«начни следить за этой папкой». Появляется скрытая папка <code>.git</code> — это и есть память Git. Удалишь её, и история исчезнет.</dd>
+      <dt>git status</dt><dd>самая важная команда: что изменилось и что дальше. Запускай её после каждого шага.</dd>
+      <dt>git add hello.txt</dt><dd>положить файл в «корзину перед кассой» (индекс, staging area). Ещё не сохранение, просто выбор, что сохранять.</dd>
+      <dt>git commit</dt><dd>«пробить чек»: сохранить всё из корзины в историю.</dd>
+      <dt>-m "..."</dt><dd>message — подпись коммита. Пиши коротко и по делу.</dd>
+      <dt>git log --oneline</dt><dd>история, одна строка на коммит.</dd></dl>
+    </details>
+    <div class="box">Запомни три зоны: <b>рабочая папка</b> (ты правишь файлы) → <b>индекс</b> (<code>add</code>, выбрал) → <b>история</b> (<code>commit</code>, сохранил).</div>
+  </article>
+
+  <article>
+    <h3>Что я поменял?</h3>
+    <pre><code>git diff
+git diff --staged</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>git diff</dt><dd>разница: что изменено, но ещё не добавлено через <code>add</code>. Строки с <code>+</code> добавлены, с <code>-</code> удалены.</dd>
+      <dt>--staged</dt><dd>то же самое, но для того, что уже лежит в «корзине» перед коммитом.</dd></dl>
+    </details>
+  </article>
+
+  <article>
+    <h3>.gitignore: что Git не должен видеть</h3>
+    <pre><code>echo "*.log" &gt; .gitignore
+echo "secret.txt" &gt;&gt; .gitignore</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>.gitignore</dt><dd>файл-список «это игнорируй». Пароли, ключи и мусор сюда.</dd>
+      <dt>*.log</dt><dd>звёздочка значит «что угодно». Все файлы, оканчивающиеся на .log.</dd>
+      <dt>&gt;&gt;</dt><dd>дописать строку, а не стереть файл.</dd></dl>
+    </details>
+  </article>
+<article><h3>HEAD, хэш и граф: как читать историю</h3><p>Каждый коммит получает <b>хэш</b> — уникальный «отпечаток» вроде <code>a1b2c3d4e5...</code>. Первых 7 символов обычно хватает.</p><p><b>HEAD</b> — это метка «Вы здесь» на карте истории. Она показывает, на каком коммите ты стоишь прямо сейчас. Представь закладку в книге: HEAD — страница, на которой ты открыл книгу.</p><p><code>HEAD~1</code> — «страница перед закладкой», то есть предыдущий коммит. <code>HEAD~2</code> — на два назад. Когда ты делаешь новый коммит, закладка сама сдвигается вперёд.</p><pre><code>git log --oneline --graph --all
+git show HEAD
+git show HEAD~1</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>log --oneline</dt><dd>история, один коммит в строке.</dd><dt>--graph</dt><dd>рисует линии веток.</dd><dt>--all</dt><dd>показать все ветки, а не только текущую.</dd><dt>show HEAD</dt><dd>что изменил коммит, на котором ты стоишь.</dd><dt>show HEAD~1</dt><dd>то же для предыдущего.</dd></dl></details><pre><code>* a1b2c3d (HEAD -&gt; main) Добавил hello.txt
+* 9f8e7d6 Первый коммит</code></pre></article>
+<article><h3>Выборочные коммиты и хорошие сообщения</h3><pre><code>git add -p
+git status -s
+git commit -m "Исправил расчёт скидки"</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>add -p</dt><dd>patch — Git показывает правки кусками и спрашивает <code>y</code> (добавить) или <code>n</code> (пропустить). Так можно собрать коммит из части изменений.</dd><dt>status -s</dt><dd>короткий статус: <code>M</code> изменён, <code>??</code> новый файл.</dd><dt>сообщение</dt><dd>пиши, что сделано: «Исправил расчёт скидки», а не «правки».</dd></dl></details><div class="box">Цикл для запоминания: изменил, <code>git diff</code>, <code>git add</code>, <code>git status</code>, <code>git commit</code>, <code>git log</code>.</div></article>
+<article><h3>Удалить, переименовать и не коммитить секреты</h3><pre><code>git rm old.txt
+git rm --cached secret.txt
+git mv old.txt new.txt</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>git rm</dt><dd>удалить файл и сразу сообщить об этом Git.</dd><dt>--cached</dt><dd>убрать файл только из-под наблюдения Git, а сам файл оставить на диске.</dd><dt>git mv</dt><dd>переименовать или переместить, чтобы Git понял, что это тот же файл.</dd></dl></details><p><code>.gitignore</code> не действует на файл, который уже отслеживается. Сначала <code>git rm --cached</code>, потом правило в <code>.gitignore</code>.</p><div class="box warn">Пароли, токены, <code>.env</code>, приватные ключи и папки сборки (<code>node_modules</code>) не коммитят. Если секрет всё же попал в коммит и ушёл на GitHub, считай его утёкшим и смени.</div></article>
+<article><h3>Теги и алиасы</h3><p><b>Тег</b> — постоянная наклейка на коммит, например версия <code>v1.0</code>. Ветка двигается вместе с новыми коммитами, тег остаётся на месте.</p><pre><code>git tag v1.0
+git tag -a v1.1 -m "Вторая версия"
+git tag
+git tag -d v1.0
+git push origin v1.1
+git config --global alias.st status</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>git tag v1.0</dt><dd>лёгкий тег: просто метка.</dd><dt>-a ... -m</dt><dd>аннотированный: с автором, датой и сообщением.</dd><dt>tag -d</dt><dd>удалить тег локально.</dd><dt>push origin v1.1</dt><dd>обычный <code>git push</code> теги не отправляет, их шлют отдельно. Все сразу: <code>git push --tags</code>.</dd><dt>alias.st status</dt><dd>теперь <code>git st</code> значит <code>git status</code>. Алиас Git работает только внутри Git, это не то же самое, что алиас PowerShell.</dd></dl></details></article>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="zone" id="z3" style="--c:#ec7a1c">
+  <h2>Тут тяжко</h2>
+  <p class="tag">Ветки и конфликты. Здесь большинство ломается. Ты не будешь.</p>
+
+  <article>
+    <h3>Ветки: параллельные вселенные</h3>
+    <p><b>Ветка</b> — отдельная линия истории. Как черновик документа: можно экспериментировать, а основной файл (<code>main</code>) остаётся целым.</p>
+    <pre><code>git switch -c feature-hello
+echo "Строка из ветки" &gt;&gt; hello.txt
+git add hello.txt
+git commit -m "Дописал строку в ветке"
+git switch main
+git merge feature-hello</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>switch</dt><dd>переключиться на другую ветку.</dd>
+      <dt>-c</dt><dd>create — создать ветку и сразу в неё перейти.</dd>
+      <dt>feature-hello</dt><dd>имя ветки. Давай понятные имена: что делаешь.</dd>
+      <dt>merge feature-hello</dt><dd>«влей» ветку feature-hello в ту, на которой стоишь сейчас (main).</dd></dl>
+    </details>
+  </article>
+
+  <article>
+    <h3>Что такое конфликт и как его решить</h3>
+    <p><b>Конфликт</b> — когда две ветки поменяли одну и ту же строку по-разному. Git не гадает, кто прав, и просит тебя решить. Пример из жизни: два друга одновременно правят одну строчку в общем реферате.</p>
+    <p>Git остановит merge и покажет в файле маркеры:</p>
+    <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Версия из main
+=======
+Версия из ветки
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-hello</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</dt><dd>начало твоей текущей версии (та ветка, на которой стоишь).</dd>
+      <dt>=======</dt><dd>граница между двумя версиями.</dd>
+      <dt>&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-hello</dt><dd>конец версии из вливаемой ветки.</dd></dl>
+    </details>
+    <p>Решаем по шагам:</p>
+    <pre><code>git status
+# открой файл, оставь нужный текст, удали все маркеры
+git add hello.txt
+git commit -m "Разрешил конфликт в hello.txt"</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <ol><li><code>git status</code> покажет файлы под заголовком «both modified» — они в конфликте.</li>
+      <li>Открой файл в редакторе, выбери: одну версию, другую или смешай обе. Строки с <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> удали полностью.</li>
+      <li><code>git add</code> = «я решил, вот итог».</li>
+      <li><code>git commit</code> завершает слияние.</li></ol>
+      <p>Испугался и хочешь вернуться: <code>git merge --abort</code> отменит слияние, как будто ничего не было.</p>
+    </details>
+  </article>
+<article><h3>Ветки подробнее</h3><p>Ветка — это просто подвижная записка «последний коммит вот тут». Поэтому создавать их дёшево и быстро.</p><pre><code>git branch
+git branch -m new-name
+git branch -d feature-hello
+git branch -D feature-hello
+git switch -</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>branch</dt><dd>показать ветки. Звёздочка у текущей.</dd><dt>-m</dt><dd>move — переименовать текущую ветку.</dd><dt>-d</dt><dd>удалить, если ветка уже влита. Git откажет, если там есть невлитая работа.</dd><dt>-D</dt><dd>удалить принудительно. Невлитые коммиты потеряются, поэтому сначала запомни хэш последнего коммита.</dd><dt>switch -</dt><dd>вернуться на прошлую ветку.</dd></dl></details><p>Если при переключении у тебя есть незакоммиченные правки, Git возьмёт их с собой, пока они ничему не мешают. Если мешают, он откажется. Тогда сделай коммит или спрячь правки через <code>stash</code> (ниже).</p></article>
+<article><h3>Merge: fast-forward и three-way</h3><p><b>Fast-forward</b>: в main никто ничего не менял, поэтому Git просто двигает её вперёд, история остаётся прямой. <b>Three-way merge</b>: обе ветки ушли вперёд, и Git создаёт особый коммит слияния с двумя родителями.</p><pre><code>git merge feature-hello
+git merge --no-ff feature-hello
+git log --oneline --graph --all</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>--no-ff</dt><dd>всегда создавать коммит слияния, даже если можно перемотать. В графе будет видно, что работа шла в ветке.</dd><dt>--graph</dt><dd>покажет «ромбик» слияния.</dd></dl></details></article>
+<article><h3>Конфликты: сложные случаи</h3><p>Конфликт бывает в одной строке, в нескольких местах файла, в нескольких файлах и даже когда один удалил файл, а другой его правил. Часть файлов Git объединит сам, а конфликтные оставит тебе.</p><pre><code>git status
+git diff --name-only --diff-filter=U
+git checkout --theirs hello.txt
+grep -rn "&lt;&lt;&lt;&lt;&lt;&lt;&lt;" .
+git merge --abort</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>--diff-filter=U</dt><dd>показать только файлы в конфликте (U = unmerged).</dd><dt>checkout --theirs</dt><dd>взять целиком версию из вливаемой ветки. <code>--ours</code> — целиком свою, ту, на которой стоишь.</dd><dt>grep -rn "&lt;&lt;&lt;&lt;&lt;&lt;&lt;"</dt><dd>проверить, что нигде не остались маркеры. Если команда ничего не нашла, всё чисто.</dd><dt>merge --abort</dt><dd>остановить начатое слияние и вернуться как было.</dd></dl></details><ol><li>Оставить обе версии: убери маркеры и сохрани оба текста.</li><li>Выбрать одну: оставь нужный кусок, второй удали.</li><li>Объединить смысл: напиши новую строку, которая учитывает обе идеи.</li></ol><p>Если слияние уже завершено коммитом, <code>--abort</code> не поможет. Отмени его так: <code>git revert -m 1 HEAD</code>.</p></article>
+<article><h3>Stash: спрятать недоделанное</h3><p>Ты правишь файл, и вдруг надо срочно переключиться на другую ветку. <code>stash</code> — ящик стола: кладёшь туда недоделку, потом достаёшь.</p><pre><code>git stash
+git stash -u
+git stash list
+git stash show
+git stash pop
+git stash apply
+git stash drop</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>stash</dt><dd>спрятать изменения отслеживаемых файлов, рабочая папка станет чистой.</dd><dt>-u</dt><dd>спрятать и новые (untracked) файлы.</dd><dt>list / show</dt><dd>что лежит в ящике.</dd><dt>pop</dt><dd>достать последнее и удалить из ящика.</dd><dt>apply</dt><dd>достать, но оставить копию в ящике.</dd><dt>drop</dt><dd>выбросить запись.</dd></dl></details><p>Если при <code>pop</code> возник конфликт, реши его как обычный: правишь файл, <code>git add</code>. Запись в stash при этом остаётся, удали её через <code>drop</code>.</p></article>
+<article><h3>Cherry-pick: взять один коммит</h3><pre><code>git log --oneline feature
+git cherry-pick a1b2c3d
+git cherry-pick -x a1b2c3d
+git cherry-pick --abort</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>cherry-pick</dt><dd>скопировать один коммит в текущую ветку, как сорвать одну вишенку с дерева.</dd><dt>-x</dt><dd>дописать в сообщение, откуда коммит взят.</dd><dt>-n</dt><dd>применить правки без коммита.</dd><dt>--continue / --abort</dt><dd>продолжить или отменить после конфликта.</dd></dl></details><div class="box">Копия получает новый хэш. Если потом слить обе ветки, возможны дубли или конфликты.</div></article>
+<article><h3>Rebase: пересадить ветку на свежую main</h3><pre><code>git switch feature
+git rebase main
+git rebase --continue
+git rebase --abort
+git rebase --skip</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>rebase main</dt><dd>Git откладывает твои коммиты, берёт свежую main и заново накладывает их сверху. История получается прямой, без коммита слияния.</dd><dt>--continue</dt><dd>после решения конфликта и <code>git add</code> двигаться дальше.</dd><dt>--abort</dt><dd>отменить всё и вернуться как было.</dd><dt>--skip</dt><dd>пропустить проблемный коммит.</dd></dl></details><p>Коммиты при rebase создаются заново, поэтому <b>хэши меняются</b>. Во время rebase стороны путаются: <code>ours</code> — это ветка, на которую переносят (main), <code>theirs</code> — твои коммиты.</p><table><tr><th></th><th>merge</th><th>rebase</th></tr><tr><td>История</td><td>честная, с коммитом слияния</td><td>прямая, переписанная</td></tr><tr><td>Хэши</td><td>не меняются</td><td>меняются</td></tr><tr><td>Когда</td><td>общие ветки, безопасно</td><td>только свои неопубликованные ветки</td></tr></table><div class="box warn">Не делай rebase веток, которые уже скачали другие. Если после rebase нужно перезаписать свою ветку на GitHub, используй <code>git push --force-with-lease</code>: он откажет, если на сервере появилось чужое. Голый <code>--force</code> может затереть чужую работу.</div></article>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="zone" id="z4" style="--c:#d6322f">
+  <h2>Тут пиздец</h2>
+  <p class="tag">Удалённые репозитории, SSH и опасные команды. Читай внимательно, тут есть кнопки «необратимо».</p>
+
+  <article>
+    <h3>GitHub: push, pull, clone</h3>
+    <pre><code>git remote add origin git@github.com:user/my-project.git
+git push -u origin main
+git pull origin main
+git clone git@github.com:user/my-project.git</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>remote</dt><dd>«удалённый» адрес, то есть копия проекта на сервере.</dd>
+      <dt>origin</dt><dd>просто прозвище адреса, как контакт «Мама» в телефоне. Не магия, можно назвать иначе.</dd>
+      <dt>push</dt><dd>отправить свои коммиты на сервер.</dd>
+      <dt>main</dt><dd>имя ветки, которую отправляем.</dd>
+      <dt>-u</dt><dd>запомнить связку «моя main ↔ origin/main», чтобы дальше хватало просто <code>git push</code>.</dd>
+      <dt>pull</dt><dd>забрать чужие изменения с сервера и влить в свою ветку (это <code>fetch</code> + <code>merge</code>).</dd>
+      <dt>clone</dt><dd>скачать весь репозиторий с историей. Прозвище <code>origin</code> создаётся само.</dd></dl>
+    </details>
+  </article>
+
+  <article>
+    <h3>SSH: ключи, .pub и приватный</h3>
+    <p><b>SSH</b> — защищённый способ подключаться к серверу без пароля. Вместо пароля используется <b>пара ключей</b>.</p>
+    <p><b>Публичный ключ (.pub)</b> — как замок. Его можно показывать и отдавать GitHub. <b>Приватный ключ</b> — как единственный ключ от этого замка. Он остаётся только у тебя.</p>
+    <div class="box warn">Приватный ключ нельзя никому отправлять, постить в чат, вставлять в отчёт или скриншот. Кто его получил, тот может заходить как ты. Если утёк, удали его с GitHub и создай новый.</div>
+    <pre><code>ssh-keygen -t ed25519 -C "ivan@example.com"
+cat ~/.ssh/id_ed25519.pub
+ssh -T git@github.com</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>ssh-keygen</dt><dd>создаёт пару ключей.</dd>
+      <dt>-t ed25519</dt><dd>type — современный надёжный тип ключа.</dd>
+      <dt>-C "..."</dt><dd>comment — подпись, чтобы не путаться, чей ключ.</dd>
+      <dt>cat ~/.ssh/id_ed25519.pub</dt><dd>показать публичный ключ. <code>~</code> — твоя домашняя папка. Копируй именно файл с <code>.pub</code> и вставь в настройки GitHub (раздел SSH keys).</dd>
+      <dt>ssh -T git@github.com</dt><dd>проверка: <code>-T</code> без терминала. Если GitHub поздоровался по имени, всё настроено.</dd></dl>
+      <p>Когда программа спросит пароль к ключу (passphrase), лучше задать: это замок на самом ключе на случай кражи файла.</p>
+    </details>
+    <p>Названия кнопок на GitHub меняются, поэтому сверяйся с официальной документацией docs.github.com.</p>
+  </article>
+
+  <article>
+    <h3>Опасная зона: отмена</h3>
+    <pre><code>git restore hello.txt
+git revert HEAD
+git reset --hard HEAD~1</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>restore</dt><dd>вернуть файл к последнему коммиту. Несохранённые правки в нём пропадут.</dd>
+      <dt>revert HEAD</dt><dd>создаёт новый коммит, который отменяет последний. История цела. Безопасно для общих веток.</dd>
+      <dt>reset --hard HEAD~1</dt><dd>«вернись на один сохранённый шаг назад и выброси всё, что было после». <code>HEAD</code> — метка «ты здесь» на карте коммитов (как закладка в книге), <code>~1</code> — «на один коммит раньше». Итог: метка сдвигается назад, а последний коммит и все несохранённые правки <b>стираются</b>. Подробно про HEAD смотри в разделе «HEAD, хэш и граф».</dd></dl>
+    </details>
+    <div class="box warn">Правило: что уже отправлено на GitHub и могли скачать другие — отменяй через <code>revert</code>. <code>reset --hard</code> тренируй только в тестовом репозитории.</div>
+  </article>
+
+  <article>
+    <h3>Pull Request</h3>
+    <p><b>Pull Request (PR)</b> — «пожалуйста, посмотрите мои изменения и влейте в main». Как отдать сочинение учителю на проверку до публикации.</p>
+    <pre><code>git switch -c fix-typo
+git commit -am "Исправил опечатку"
+git push -u origin fix-typo</code></pre>
+    <details class="ex"><summary>Пояснение</summary>
+      <dl><dt>commit -am</dt><dd><code>-a</code> добавляет все изменённые отслеживаемые файлы, <code>-m</code> подпись. Новые файлы так не попадут, их нужно <code>add</code>.</dd>
+      <dt>push -u origin fix-typo</dt><dd>отправить новую ветку на GitHub. Дальше на сайте появится предложение создать Pull Request, нажми его, опиши изменения, дождись ревью.</dd></dl>
+    </details>
+  </article>
+<article><h3>Remote, fetch и pull</h3><p>Твой репозиторий — отдельная копия. Копия на GitHub — другая. <code>origin/main</code> — твоя локальная «фотография» того, как main выглядела на сервере в последний раз, когда ты туда заглядывал.</p><pre><code>git remote -v
+git remote set-url origin git@github.com:user/new.git
+git remote rename origin up
+git remote remove up
+git fetch
+git log --oneline main..origin/main
+git pull --rebase
+git branch -vv
+git fetch --prune</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>remote -v</dt><dd>показать адреса. <code>-v</code> — подробно.</dd><dt>set-url / rename / remove</dt><dd>поменять адрес, прозвище, удалить связь. Сам репозиторий на сервере не удаляется.</dd><dt>fetch</dt><dd>скачать новое с сервера, но ничего не вливать. Безопасно.</dd><dt>main..origin/main</dt><dd>показать коммиты, которые есть на сервере, но ещё не у тебя.</dd><dt>pull</dt><dd>это <code>fetch</code> + <code>merge</code>. С <code>--rebase</code> вместо merge будет rebase.</dd><dt>branch -vv</dt><dd>ветки с указанием, за какой серверной они следят.</dd><dt>fetch --prune</dt><dd>убрать ссылки на ветки, которые уже удалены на сервере.</dd></dl></details><div class="box">Хорошая привычка: сначала <code>git fetch</code> и посмотри, что пришло, и только потом <code>pull</code>.</div></article>
+<article><h3>Ошибка rejected (non-fast-forward)</h3><pre><code>! [rejected] main -&gt; main (non-fast-forward)
+git fetch
+git pull --rebase
+git push</code></pre><p>Это значит: пока ты работал, кто-то уже отправил свои коммиты в эту ветку, и у тебя нет их у себя. Git не даёт перезаписать чужое. Реши так: забери новое (<code>fetch</code>, <code>pull</code>), при конфликте реши его, и снова <code>push</code>. Не лечи это <code>--force</code>.</p></article>
+<article><h3>Clone и ветки на сервере</h3><pre><code>git clone git@github.com:user/my-project.git my-copy
+cd my-copy
+git switch feature-x
+git push origin --delete feature-x
+git push origin v1.0</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>clone</dt><dd>скачать репозиторий целиком с историей. Папка <code>.git</code> создаётся, <code>origin</code> настраивается сам. Это заменяет связку <code>init</code> + <code>remote add</code> + <code>pull</code>.</dd><dt>my-copy</dt><dd>необязательное имя папки для копии.</dd><dt>switch feature-x</dt><dd>если такая ветка есть на сервере, Git создаст локальную и свяжет их.</dd><dt>push origin --delete</dt><dd>удалить ветку на сервере. Влияет на всех, делай осознанно.</dd><dt>push origin v1.0</dt><dd>отправить тег.</dd></dl></details></article>
+<article><h3>HTTPS или SSH, токены</h3><table><tr><th></th><th>HTTPS</th><th>SSH</th></tr><tr><td>Адрес</td><td>https://github.com/user/repo.git</td><td>git@github.com:user/repo.git</td></tr><tr><td>Чем подтверждаешься</td><td>логин и токен</td><td>пара ключей</td></tr></table><p><b>Аутентификация</b> — «кто ты». <b>Авторизация</b> — «что тебе можно». Пароль от аккаунта GitHub для HTTPS не принимает: нужен личный токен доступа (создаётся в настройках аккаунта, сверяйся с официальной документацией). Токен храни как пароль.</p><pre><code>git remote set-url origin git@github.com:user/my-project.git</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>set-url</dt><dd>переключить уже подключённый репозиторий с HTTPS на SSH. Проверить результат: <code>git remote -v</code>.</dd></dl></details></article>
+<article><h3>SSH: ssh-agent и диагностика</h3><pre><code>ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_github -C "ivan@example.com"
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519_github
+ssh-keygen -lf ~/.ssh/id_ed25519_github.pub
+ssh -T git@github.com</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>-f ...</dt><dd>имя файла ключа. Уникальное имя спасает, если ключей несколько.</dd><dt>passphrase</dt><dd>пароль на сам ключ: если файл украдут, им не воспользуются.</dd><dt>ssh-agent</dt><dd>программа, которая держит расшифрованный ключ в памяти, чтобы не вводить passphrase каждый раз.</dd><dt>ssh-add</dt><dd>передать ключ агенту.</dd><dt>-lf</dt><dd>показать отпечаток ключа: короткий «паспорт» для сверки.</dd></dl></details><p>Ошибка <code>Permission denied (publickey)</code> — GitHub не узнал ключ. Проверь по порядку: ключ добавлен в агент (<code>ssh-add -l</code>); на GitHub загружен именно <code>.pub</code>; адрес remote начинается с <code>git@github.com:</code>; если ключей несколько, укажи нужный в файле <code>~/.ssh/config</code>:</p><pre><code>Host github.com
+  IdentityFile ~/.ssh/id_ed25519_github</code></pre></article>
+<article><h3>Отмена: restore, reset и revert</h3><p>Сначала спроси себя: где лежит изменение? В рабочей папке, в индексе или уже в коммите?</p><table><tr><th>Команда</th><th>Что делает</th><th>Риск</th></tr><tr><td><code>git restore файл</code></td><td>вернуть файл к коммиту</td><td>несохранённые правки пропадут</td></tr><tr><td><code>git restore --staged файл</code></td><td>убрать из индекса, правки остаются</td><td>нет</td></tr><tr><td><code>git reset --soft HEAD~1</code></td><td>отменить коммит, правки остаются в индексе</td><td>нет</td></tr><tr><td><code>git reset --mixed HEAD~1</code></td><td>отменить коммит, правки остаются в папке</td><td>нет</td></tr><tr><td><code>git reset --hard HEAD~1</code></td><td>отменить коммит и стереть правки</td><td>да, потеря работы</td></tr><tr><td><code>git revert HEAD</code></td><td>новый коммит, отменяющий старый</td><td>нет, безопасно для общих веток</td></tr></table><div class="box warn">Опубликованное и общее отменяй через <code>revert</code>. <code>reset</code> переписывает историю: только для своих локальных коммитов.</div></article>
+<article><h3>Reflog и clean: спасательный круг</h3><p>Даже после <code>reset --hard</code> коммиты не исчезают сразу. Git ведёт журнал твоих перемещений HEAD.</p><pre><code>git reflog
+git reset --hard HEAD@{2}
+git branch rescue a1b2c3d
+git clean -n
+git clean -fd</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>reflog</dt><dd>журнал: где был HEAD. Найди нужную строку и хэш.</dd><dt>HEAD@{2}</dt><dd>«где HEAD был два шага назад».</dd><dt>branch rescue a1b2c3d</dt><dd>создать ветку на найденном коммите и тем самым спасти его.</dd><dt>clean -n</dt><dd>dry-run: только показать, что будет удалено.</dd><dt>clean -fd</dt><dd>реально удалить новые файлы (<code>-f</code>) и папки (<code>-d</code>). Корзины нет.</dd></dl></details><div class="box warn">Тренируй опасные команды только в отдельном лабораторном репозитории: <code>mkdir lab &amp;&amp; cd lab &amp;&amp; git init</code>. Никогда на реальном проекте.</div></article>
+<article><h3>Pull Request: путь от задачи до слияния</h3><ol><li><b>Issue</b> — задача на GitHub. Запомни её номер.</li><li>Обнови main (<code>git switch main</code>, <code>git pull</code>) и создай ветку под задачу.</li><li>Сделай коммиты и отправь ветку: <code>git push -u origin имя-ветки</code>.</li><li>На GitHub открой PR: <b>base</b> — куда вливаем (main), <b>compare</b> — откуда (твоя ветка). Если работа не готова, сделай <b>Draft</b>.</li><li>В описании напиши, что и зачем сделано. Фраза <code>Closes #12</code> закроет issue при слиянии.</li><li>Ревьюер оставляет комментарии, <b>Approve</b> (одобряет) или <b>Request changes</b> (просит правки), может дать <b>suggested changes</b> (готовую правку одной кнопкой).</li><li>Исправляй и делай новые коммиты в ту же ветку: PR обновится сам. Закрытые замечания помечай <b>Resolve</b>.</li><li>Если main ушла вперёд и есть конфликт, подтяни её в свою ветку и реши конфликт.</li><li>Слияние: <b>merge commit</b> (сохраняет всё), <b>squash</b> (все коммиты в один), <b>rebase and merge</b> (линейно, хэши новые).</li></ol><pre><code>git switch main
+git pull
+git fetch --prune
+git branch -d fix-typo</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>после слияния</dt><dd>обнови main, почисти ссылки на удалённые ветки и удали локальную ветку.</dd></dl></details><p>Если не согласен с замечанием, спокойно объясни причину и предложи вариант. Слишком большой PR лучше разбить на несколько маленьких: их проще проверять.</p></article>
+<article><h3>PowerShell: справочник</h3><p>PowerShell — другая оболочка Windows. Команды называются командлетами в формате Глагол-Существительное. Многие знакомые имена (<code>ls</code>, <code>cd</code>, <code>cat</code>) работают как <b>псевдонимы</b>, но настоящие команды другие.</p><table><tr><th>Git Bash</th><th>PowerShell</th></tr><tr><td><code>pwd</code></td><td><code>Get-Location</code></td></tr><tr><td><code>ls</code></td><td><code>Get-ChildItem</code></td></tr><tr><td><code>cd</code></td><td><code>Set-Location</code></td></tr><tr><td><code>cp</code> / <code>mv</code> / <code>rm</code></td><td><code>Copy-Item</code> / <code>Move-Item</code> / <code>Remove-Item</code></td></tr><tr><td><code>cat</code></td><td><code>Get-Content</code></td></tr><tr><td><code>grep</code></td><td><code>Select-String</code></td></tr><tr><td><code>man</code></td><td><code>Get-Help</code></td></tr></table><pre><code>Get-Help Get-ChildItem
+Get-Command *item*
+Get-Process | Where-Object CPU -gt 100
+Get-ChildItem *.txt | ForEach-Object { $_.Name }
+$name = "Ivan"
+Set-Alias gci Get-ChildItem
+$PROFILE</code></pre><details class="ex"><summary>Пояснение</summary><dl><dt>Get-Help / Get-Command</dt><dd>справка и поиск команд.</dd><dt>|</dt><dd>в PowerShell по пайпу идут объекты, а не просто текст.</dd><dt>Where-Object</dt><dd>фильтр.</dd><dt>ForEach-Object</dt><dd>выполнить действие для каждого элемента.</dd><dt>$name</dt><dd>переменная создаётся через <code>=</code>, без <code>export</code>.</dd><dt>$PROFILE</dt><dd>путь к файлу, который выполняется при каждом запуске PowerShell. Там хранят свои алиасы.</dd></dl></details><div class="box warn">Не смешивай синтаксис. <code>ls -la</code> и <code>export</code> в PowerShell не сработают, а <code>Get-ChildItem</code> в Git Bash не знают.</div></article>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="zone" id="z5" style="--c:#6a40c9">
+  <h2>Конец</h2>
+  <p class="tag">Ты дошёл. Вот шпаргалка, чтобы не листать всё заново.</p>
+  <article>
+    <h3>Шпаргалка</h3>
+    <table>
+      <tr><th>Хочу</th><th>Команда</th></tr>
+      <tr><td>Узнать, где я</td><td><code>pwd</code></td></tr>
+      <tr><td>Создать папку</td><td><code>mkdir имя</code></td></tr>
+      <tr><td>Начать следить за папкой</td><td><code>git init</code></td></tr>
+      <tr><td>Что происходит</td><td><code>git status</code></td></tr>
+      <tr><td>Сохранить</td><td><code>git add .</code> и <code>git commit -m "..."</code></td></tr>
+      <tr><td>Новая ветка</td><td><code>git switch -c имя</code></td></tr>
+      <tr><td>Отправить / забрать</td><td><code>git push</code> / <code>git pull</code></td></tr>
+      <tr><td>Паника при слиянии</td><td><code>git merge --abort</code></td></tr>
+    </table>
+    <div class="box">Золотое правило: когда сомневаешься, пиши <code>git status</code>. Он ничего не ломает и всегда подскажет следующий шаг.</div>
+  </article>
+<article><h3>Итоговый проект</h3><p>Пройди всё подряд и покажи преподавателю результат каждого шага.</p><ol><li>Создай структуру папок и несколько файлов из терминала.</li><li><code>git init</code>, настрой имя и email, сделай серию осмысленных коммитов.</li><li>Добавь <code>.gitignore</code>, посмотри <code>diff</code>, <code>status</code>, <code>log</code>.</li><li>Создай ветку, внеси параллельные правки в одной и той же строке, получи конфликт и реши его.</li><li>В лабораторной копии потренируй <code>stash</code>, <code>cherry-pick</code>, тег и безопасную отмену.</li><li>Создай репозиторий на GitHub, подключи <code>origin</code>, отправь ветку, клонируй в другую папку.</li><li>Настрой SSH, объясни разницу между <code>.pub</code> и приватным ключом, проверь <code>ssh -T</code>.</li><li>Оформи PR, пройди ревью, обнови ветку, слей и проверь граф <code>git log --oneline --graph --all</code>.</li><li>Диагностируй ошибки по таблице ниже.</li></ol></article>
+<article><h3>Вопросы для самопроверки</h3><details class="ex q"><summary>Чем отличаются Git, Git Bash, терминал и GitHub?</summary><p>Git — программа учёта версий. Терминал — окно для команд. Git Bash — терминал с Bash для Windows. GitHub — сайт с копиями репозиториев.</p></details><details class="ex q"><summary>Чем <code>git add</code> отличается от <code>git commit</code>?</summary><p><code>add</code> выбирает, что попадёт в коммит (индекс). <code>commit</code> сохраняет выбранное в историю.</p></details><details class="ex q"><summary>Что такое HEAD?</summary><p>Метка «ты здесь»: коммит, на котором ты сейчас стоишь.</p></details><details class="ex q"><summary>Чем restore, reset и revert отличаются?</summary><p>restore возвращает файлы, reset двигает ветку назад (переписывает историю), revert добавляет коммит-отмену и безопасен для общих веток.</p></details><details class="ex q"><summary>Что такое конфликт и как его решить?</summary><p>Две ветки изменили одно место по-разному. Открой файл, выбери итог, убери маркеры, <code>git add</code>, <code>git commit</code>.</p></details><details class="ex q"><summary>Merge или rebase?</summary><p>merge сохраняет историю и безопасен везде. rebase делает историю прямой, но меняет хэши: только для своих неопубликованных веток.</p></details><details class="ex q"><summary>Что такое origin, origin/main, fetch, pull, push, clone?</summary><p>origin — прозвище адреса. origin/main — локальная копия состояния сервера. fetch скачивает, pull скачивает и вливает, push отправляет, clone копирует репозиторий целиком.</p></details><details class="ex q"><summary>Что такое SSH и зачем два ключа?</summary><p>Защищённое соединение. Публичный ключ (<code>.pub</code>) — замок, его даёт GitHub. Приватный — единственный ключ, он остаётся только у тебя. Passphrase защищает его на случай кражи файла.</p></details><details class="ex q"><summary>Что такое Pull Request?</summary><p>Предложение влить ветку в main с обсуждением и ревью до слияния.</p></details></article>
+<article><h3>Диагностика типичных ошибок</h3><table><tr><th>Сообщение</th><th>Причина</th><th>Что делать</th></tr><tr><td><code>fatal: not a git repository</code></td><td>ты не в репозитории</td><td><code>pwd</code>, <code>cd</code> в папку проекта или <code>git init</code></td></tr><tr><td><code>Please tell me who you are</code></td><td>не задано имя и email</td><td><code>git config --global user.name</code> и <code>user.email</code></td></tr><tr><td><code>nothing to commit</code></td><td>нечего коммитить</td><td><code>git status</code>, возможно забыл <code>git add</code></td></tr><tr><td><code>CONFLICT</code></td><td>слияние не сумело объединить</td><td>разреши конфликт или <code>git merge --abort</code></td></tr><tr><td><code>rejected non-fast-forward</code></td><td>на сервере есть чужие коммиты</td><td><code>git pull --rebase</code>, потом <code>push</code></td></tr><tr><td><code>Permission denied (publickey)</code></td><td>GitHub не узнал SSH-ключ</td><td><code>ssh-add -l</code>, проверь <code>.pub</code> на GitHub</td></tr><tr><td><code>detached HEAD</code></td><td>ты стоишь на коммите, а не на ветке</td><td><code>git switch -</code> или <code>git switch main</code></td></tr><tr><td>открылся Vim</td><td>Git ждёт сообщение коммита</td><td>Esc, <code>:q!</code> или напиши сообщение и <code>:wq</code></td></tr></table><div class="box">Перед любой незнакомой разрушительной командой (<code>reset --hard</code>, <code>clean</code>, <code>push --force</code>) сначала <code>git status</code> и <code>git log --oneline</code>. Если не уверен, спроси.</div></article>
+</section>
+
+</main>
+<footer>Сделано для студентов. Ошибся в терминале? Все ошибаются. Читай сообщение целиком, там обычно написано, что делать.</footer>
+<script src="script.js"></script>
+</body>
+</html>
