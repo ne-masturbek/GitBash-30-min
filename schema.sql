@@ -1,0 +1,40 @@
+CREATE TABLE IF NOT EXISTS users (
+  login   TEXT PRIMARY KEY,
+  salt    TEXT NOT NULL,
+  hash    TEXT NOT NULL,
+  elo     INTEGER NOT NULL DEFAULT 100,
+  quiz    INTEGER NOT NULL DEFAULT 0,
+  created INTEGER
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  login TEXT NOT NULL,
+  exp   INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS invites (
+  id     INTEGER PRIMARY KEY AUTOINCREMENT,
+  a      TEXT NOT NULL,
+  b      TEXT NOT NULL,
+  t      INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'p',
+  game   INTEGER
+);
+CREATE TABLE IF NOT EXISTS games (
+  id     INTEGER PRIMARY KEY AUTOINCREMENT,
+  w      TEXT NOT NULL,
+  b      TEXT NOT NULL,
+  moves  TEXT NOT NULL DEFAULT '[]',
+  status TEXT NOT NULL DEFAULT 'on',
+  result TEXT,
+  t      INTEGER
+);
+CREATE TABLE IF NOT EXISTS chat (
+  id   INTEGER PRIMARY KEY AUTOINCREMENT,
+  game INTEGER NOT NULL,
+  u    TEXT NOT NULL,
+  m    TEXT NOT NULL,
+  t    INTEGER
+);
+CREATE INDEX IF NOT EXISTS i_users_elo ON users(elo DESC);
+CREATE INDEX IF NOT EXISTS i_invites_a ON invites(a, t);
+CREATE INDEX IF NOT EXISTS i_chat_game ON chat(game, id);
